@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+</head>
+<body>
+<h2>Student Details</h2>
+<p>Enter the details in the pop-up boxes.</p>
+<script>
+    let student = {
+        name: prompt("Enter student name:"),
+        grade: Number(prompt("Enter student grade:")),
+        subjects: prompt("Enter subjects separated by commas").split(","),
+
+        displayInfo: 
+        function() {
+            console.log("Name: " + this.name);
+            console.log("Grade: " + this.grade);
+            console.log("Subjects: " + this.subjects);
+        }
+    };
+
+    student.passed = student.grade >= 40;
+
+    for (let key in student) {
+        if (key !== "displayInfo")
+            console.log(key + ":", Array.isArray(student[key]) ? student[key].join(", ") : student[key]);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Listener Example</title>
+    <style>
+        img {
+            width: 200px;
+            height: auto;
+            border: 3px solid black;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <button id="myButton">Click Me</button>
+    <br><br>
+    <img id="myImage"
+    src="" >
+    <script>
+        document.getElementById("myButton").addEventListener("click", function() {
+            console.log("Button clicked!");
+        });
+        document.getElementById("myImage").addEventListener("mouseover", function() {
+            this.style.borderColor = "red";
+        });
+        document.getElementById("myImage").addEventListener("mouseout", function() {
+            this.style.borderColor = "black";
+        });
+        document.addEventListener("keydown", function(event) {
+            console.log("Key pressed: " + event.key);
+        });
+    </script>
+</body>
+</html>
